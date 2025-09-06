@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Noyon Edition — A Trusted Edition for You</title>
+  <meta name="description" content="Noyon Edition — Creative digital agency from Bangladesh. Services: Graphic design, Video editing, Web development, Digital marketing, Freelancing & Technical solutions.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#ffb703;
+      --accent-2:#00b4d8;
+      --glass: rgba(255,255,255,0.04);
+      --white: #ffffff;
+      --radius:14px;
+      --maxw:1200px;
+      --transition: 300ms cubic-bezier(.2,.9,.2,1);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial; background:linear-gradient(180deg,#041025 0%, #081226 60%); color:var(--white);-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    img{max-width:100%;display:block}
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+    /* Topbar / Header */
+    .topbar{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-bottom:1px solid rgba(255,255,255,0.03);font-size:13px;color:var(--muted)}
+    .topbar .container{display:flex;justify-content:space-between;align-items:center;height:44px}
+
+    header{backdrop-filter: blur(6px);position:sticky;top:0;z-index:60}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px}
+    .brand logo{display:block}
+    .brand .title{line-height:1}
+    .brand .subtitle{font-size:12px;color:var(--muted);font-weight:600}
+
+    nav ul{display:flex;gap:18px;align-items:center;margin:0;padding:0}
+    nav a{padding:8px 12px;border-radius:10px;color:var(--white);font-weight:600;opacity:.95;transition:all .18s}
+    nav a:hover{background:rgba(255,255,255,0.03);transform:translateY(-2px)}
+
+    .cta{display:flex;gap:12px;align-items:center}
+    .btn{background:linear-gradient(90deg,var(--accent),#ff8a00);padding:10px 16px;border-radius:999px;color:#081226;font-weight:700;border:none;cursor:pointer;transition:var(--transition)}
+    .secondary{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent}
+
+    /* Mobile */
+    .hamburger{display:none;background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px;border-radius:8px}
+    @media (max-width:992px){
+      nav ul{display:none}
+      .cta .btn{display:none}
+      .hamburger{display:inline-block}
+    }
+
+    /* HERO */
+    .hero{padding:90px 0 60px;position:relative}
+    .hero-grid{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:center}
+    .hero h1{font-size:44px;line-height:1.04;margin-bottom:14px}
+    .hero p{color:var(--muted);font-size:18px;margin-bottom:22px}
+    .hero .actions{display:flex;gap:12px}
+    .hero .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:20px;border-radius:14px;border:1px solid rgba(255,255,255,0.03)}
+
+    .features{display:flex;gap:12px;margin-top:14px}
+    .pill{background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:999px;color:var(--muted);font-weight:600}
+
+    /* Services */
+    .section{padding:80px 0}
+    .section h2{font-size:32px;margin-bottom:8px}
+    .section p.lead{color:var(--muted);max-width:760px;margin-bottom:28px}
+
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .service{background:var(--card);padding:22px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);transition:all .28s}
+    .service:hover{transform:translateY(-8px);box-shadow:0 12px 30px rgba(2,6,23,0.6)}
+    .service h3{margin:14px 0 10px}
+    .service p{color:var(--muted);font-size:15px}
+
+    @media (max-width:992px){.hero-grid{grid-template-columns:1fr} .services-grid{grid-template-columns:1fr}}
+
+    /* Portfolio */
+    .portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .work{border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)}
+    .work .thumb{height:160px;background-size:cover;background-position:center}
+    .work .meta{padding:14px}
+    .work h4{margin-bottom:6px}
+    .work p{color:var(--muted);font-size:14px}
+
+    /* Team */
+    .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .member{background:var(--card);padding:18px;border-radius:12px;text-align:center}
+    .avatar{width:110px;height:110px;border-radius:999px;margin:0 auto 12px;overflow:hidden;border:3px solid rgba(255,255,255,0.04)}
+    .member h4{margin-bottom:6px}
+    .member p{color:var(--muted);font-size:14px}
+    @media (max-width:992px){.team-grid{grid-template-columns:repeat(2,1fr)}}
+
+    /* Testimonials slider */
+    .testimonials{position:relative}
+    .slider{display:flex;gap:18px;overflow:hidden}
+    .slide{min-width:100%;padding:20px}
+    .testimonial{background:var(--card);padding:20px;border-radius:12px}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:24px}
+    .contact-form{background:var(--card);padding:22px;border-radius:12px}
+    .input{display:block;width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--white);margin-bottom:12px}
+    .textarea{min-height:140px}
+
+    /* Footer */
+    footer{padding:40px 0;margin-top:40px;border-top:1px solid rgba(255,255,255,0.03)}
+    .footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+    @media (max-width:992px){.footer-grid{grid-template-columns:1fr}}
+
+    /* Utilities & Animations */
+    .fade-in{opacity:0;transform:translateY(18px);transition:var(--transition);}
+    .fade-in.in-view{opacity:1;transform:none}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(1,3,7,0.6);z-index:200}
+    .modal.open{display:flex}
+    .modal .card{max-width:900px;width:100%;background:#061226;padding:18px;border-radius:12px}
+
+    /* tiny responsiveness */
+    @media (max-width:600px){.hero h1{font-size:30px}.team-grid{grid-template-columns:1fr}
+      .services-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="container">
+      <div class="small">📞 +8801XXXXXXXXX &nbsp; | &nbsp; ✉ info@noyonedition.com &nbsp; | &nbsp; Chattogram, Bangladesh</div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="https://dummyimage.com/56x56/ffb703/081226&text=N" alt="Noyon Edition" style="border-radius:10px;height:48px;">
+        <div>
+          <div class="title">Noyon Edition</div>
+          <div class="subtitle small">A Trusted Edition for You</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="cta">
+        <button class="secondary" id="themeToggle" title="Toggle theme">🌓</button>
+        <a class="btn" href="#contact">Get a Quote</a>
+        <button class="hamburger" id="mobileToggle">☰</button>
+      </div>
+    </div>
+    <!-- mobile nav panel -->
+    <div id="mobilePanel" style="display:none;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-top:1px solid rgba(255,255,255,0.03)">
+      <div class="container" style="display:flex;flex-direction:column;gap:12px">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#team">Team</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1 class="fade-in">Noyon Edition — Creative Digital Agency</h1>
+        <p class="fade-in">We design, develop, and market digital experiences that help brands win. Since 2013, over 500 clients trusted us to create meaningful digital solutions.</p>
+        <div class="features fade-in">
+          <div class="pill">Branding & Design</div>
+          <div class="pill">Web Development</div>
+          <div class="pill">Digital Marketing</div>
+        </div>
+        <div class="actions" style="margin-top:20px">
+          <a class="btn" href="#contact">Start a Project</a>
+          <button class="secondary" onclick="openModal('video')">Watch Intro</button>
+        </div>
+      </div>
+
+      <aside class="hero-card fade-in">
+        <h4 style="margin-bottom:8px">Featured Work</h4>
+        <div style="display:grid;gap:10px">
+          <div style="display:flex;gap:12px;align-items:center">
+            <img src="https://dummyimage.com/64x48/00b4d8/fff&text=1" style="width:64px;height:48px;border-radius:8px;">
+            <div>
+              <div style="font-weight:700">Corporate Website</div>
+              <div class="small">Design + Development</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <img src="https://dummyimage.com/64x48/ffb703/081226&text=2" style="width:64px;height:48px;border-radius:8px;">
+            <div>
+              <div style="font-weight:700">Brand Identity</div>
+              <div class="small">Logo & Collateral</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <img src="https://dummyimage.com/64x48/6c63ff/fff&text=3" style="width:64px;height:48px;border-radius:8px;">
+            <div>
+              <div style="font-weight:700">Marketing Campaign</div>
+              <div class="small">Social + Video</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section container">
+    <div class="section-head" style="text-align:center;margin-bottom:28px">
+      <h2>Our Services</h2>
+      <p class="lead">Delivering end-to-end digital services — from creative design to technical development and growth-driven marketing.</p>
+    </div>
+    <div class="services-grid fade-in">
+      <div class="service">
+        <div style="font-size:28px">🎨</div>
+        <h3>Graphic Design</h3>
+        <p>Create memorable brand identities, print & digital collateral, and visual systems that scale.</p>
+      </div>
+      <div class="service">
+        <div style="font-size:28px">🎬</div>
+        <h3>Video Editing & Production</h3>
+        <p>Story-led videos, motion graphics, and ads optimized for platforms and conversions.</p>
+      </div>
+      <div class="service">
+        <div style="font-size:28px">💻</div>
+        <h3>Web Design & Development</h3>
+        <p>Fast, responsive websites with modern UX and CMS options for easy content control.</p>
+      </div>
+      <div class="service">
+        <div style="font-size:28px">📣</div>
+        <h3>Digital Marketing</h3>
+        <p>Performance marketing, SEO, and social strategies that increase traffic and leads.</p>
+      </div>
+      <div class="service">
+        <div style="font-size:28px">🤝</div>
+        <h3>Freelancing Solutions</h3>
+        <p>Support for freelancers: training, portfolio building and client matchmaking.</p>
+      </div>
+      <div class="service">
+        <div style="font-size:28px">🛠️</div>
+        <h3>Technical Solutions</h3>
+        <p>Hosting, maintenance, network setup, and technical support for businesses.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="section">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:28px">
+        <h2>Portfolio</h2>
+        <p class="lead">Selected projects that reflect our design, development, and marketing skills.</p>
+      </div>
+      <div class="portfolio-grid fade-in">
+        <div class="work" onclick="openModal('proj1')">
+          <div class="thumb" style="background-image:url('https://source.unsplash.com/800x600/?branding,web')"></div>
+          <div class="meta"><h4>Corporate Website</h4><p>Full rebrand and responsive web build.</p></div>
+        </div>
+        <div class="work" onclick="openModal('proj2')">
+          <div class="thumb" style="background-image:url('https://source.unsplash.com/800x600/?video,editing')"></div>
+          <div class="meta"><h4>Campaign Video</h4><p>Concept, shooting and post-production.</p></div>
+        </div>
+        <div class="work" onclick="openModal('proj3')">
+          <div class="thumb" style="background-image:url('https://source.unsplash.com/800x600/?ecommerce,design')"></div>
+          <div class="meta"><h4>E-commerce UI</h4><p>Design system + checkout optimization.</p></div>
+        </div>
+        <div class="work" onclick="openModal('proj4')">
+          <div class="thumb" style="background-image:url('https://source.unsplash.com/800x600/?social,ads')"></div>
+          <div class="meta"><h4>Social Campaign</h4><p>Ad creatives and targeting strategy.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team" class="section container">
+    <div style="text-align:center;margin-bottom:28px">
+      <h2>Meet the Team</h2>
+      <p class="lead">A multidisciplinary team of designers, developers and marketers.</p>
+    </div>
+    <div class="team-grid fade-in">
+      <div class="member"><div class="avatar"><img src="https://dummyimage.com/200x200/0b1220/ffb703&text=AR" alt=""></div><h4>Md. Arifur Rahman</h4><p class="small">Founder & Digital Strategist</p></div>
+      <div class="member"><div class="avatar"><img src="https://dummyimage.com/200x200/0b1220/00b4d8&text=SJ" alt=""></div><h4>Soraya Jannat</h4><p class="small">Creative Director</p></div>
+      <div class="member"><div class="avatar"><img src="https://dummyimage.com/200x200/0b1220/6c63ff&text=MK" alt=""></div><h4>Md. Karim</h4><p class="small">Lead Developer</p></div>
+      <div class="member"><div class="avatar"><img src="https://dummyimage.com/200x200/0b1220/f76b1c&text=LT" alt=""></div><h4>Laila Tasnim</h4><p class="small">Marketing Head</p></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="section">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:28px">
+        <h2>What Clients Say</h2>
+        <p class="lead">Trusted by over 500 clients across Bangladesh.</p>
+      </div>
+      <div class="testimonials fade-in">
+        <div class="slider" id="slider">
+          <div class="slide">
+            <div class="testimonial"><p>"Noyon Edition transformed our brand. Professional, creative and reliable — highly recommended."</p><strong class="small">— Client A</strong></div>
+          </div>
+          <div class="slide">
+            <div class="testimonial"><p>"Their web redesign improved our conversion rate by 35% within months."</p><strong class="small">— Client B</strong></div>
+          </div>
+          <div class="slide">
+            <div class="testimonial"><p>"Quick turnaround and great communication. A trusted partner."</p><strong class="small">— Client C</strong></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:12px"><button id="prev" class="secondary">◀</button><button id="next" class="secondary">▶</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="container contact-grid">
+      <div class="contact-form fade-in">
+        <h3>Start a Project</h3>
+        <p class="small" style="margin-bottom:12px">Tell us about your project and we'll get back within 24 hours.</p>
+        <form id="contactForm">
+          <input class="input" type="text" name="name" placeholder="Your name" required>
+          <input class="input" type="email" name="email" placeholder="Email address" required>
+          <input class="input" type="text" name="company" placeholder="Company (optional)">
+          <textarea class="input textarea" name="message" placeholder="Brief message" required></textarea>
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+      </div>
+      <aside class="fade-in">
+        <div style="background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)">
+          <h4>Contact Info</h4>
+          <p class="small">📞 +8801XXXXXXXXX<br>✉ info@noyonedition.com<br>📍 Chattogram, Bangladesh</p>
+          <div style="margin-top:12px;border-radius:8px;overflow:hidden;height:260px">
+            <!-- Google Maps iframe placeholder. Replace src with an actual embed URL -->
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.90283320102!2d90.3918!3d23.7509!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755bf4f0!2sChattogram!5e0!3m2!1sen!2sbd!4v1693075200000" style="border:0;width:100%;height:100%" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h4>Noyon Edition</h4>
+        <p class="small">A Trusted Edition for You — Since 2013. Over 500 clients served across Bangladesh.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="small" style="list-style:none;padding:0;margin:0">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <div style="display:flex;gap:10px;margin-top:8px"><a class="secondary" href="#">FB</a><a class="secondary" href="#">LI</a><a class="secondary" href="#">YT</a></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:18px;color:var(--muted);font-size:13px">© 2013 - 2025 Noyon Edition. All rights reserved.</div>
+  </footer>
+
+  <!-- MODALS -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="card">
+      <div id="modalContent">Modal content</div>
+      <div style="text-align:right;margin-top:12px"><button class="secondary" onclick="closeModal()">Close</button></div>
+    </div>
+  </div>
+
+  <script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href=a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      })
+    });
+
+    // Mobile toggle
+    const mobileToggle=document.getElementById('mobileToggle');
+    const mobilePanel=document.getElementById('mobilePanel');
+    mobileToggle?.addEventListener('click',()=>{mobilePanel.style.display = mobilePanel.style.display==='block' ? 'none' : 'block'});
+
+    // Simple IntersectionObserver fade-in
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){entry.target.classList.add('in-view');io.unobserve(entry.target)}
+      })
+    },{threshold:0.12});
+    document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+
+    // Testimonials slider
+    const slider = document.getElementById('slider');
+    const slides = slider?.children || [];
+    let idx = 0;
+    function showSlide(i){
+      idx = (i + slides.length) % slides.length;
+      slider.style.transform = `translateX(-${idx * 100}%)`;
+    }
+    document.getElementById('prev')?.addEventListener('click', ()=> showSlide(idx-1));
+    document.getElementById('next')?.addEventListener('click', ()=> showSlide(idx+1));
+    // auto play
+    setInterval(()=> showSlide(idx+1), 5000);
+
+    // Modal
+    const modal = document.getElementById('modal');
+    function openModal(key){
+      const content = document.getElementById('modalContent');
+      if(key==='video'){
+        content.innerHTML = `<div style="position:relative;padding-top:56.25%"><iframe src='https://www.youtube.com/embed/dQw4w9WgXcQ' style="position:absolute;left:0;top:0;width:100%;height:100%;border:0;" allowfullscreen></iframe></div>`;
+      } else if(key==='proj1'){
+        content.innerHTML = `<h3>Corporate Website</h3><p class='small'>Details about the corporate website project — scope, tools used, results (example).</p>`;
+      } else if(key==='proj2'){
+        content.innerHTML = `<h3>Campaign Video</h3><p class='small'>Video concept, production details and outcomes.</p>`;
+      } else if(key==='proj3'){
+        content.innerHTML = `<h3>E-commerce UI</h3><p class='small'>Design system, checkout improvements and results.</p>`;
+      } else if(key==='proj4'){
+        content.innerHTML = `<h3>Social Campaign</h3><p class='small'>Creative assets and campaign performance.</p>`;
+      } else {
+        content.innerHTML = '<p>Loading...</p>'
+      }
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+    }
+    function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.getElementById('modalContent').innerHTML='';}
+
+    // Contact form handler (fake)
+    document.getElementById('contactForm')?.addEventListener('submit', function(e){
+      e.preventDefault();
+      const btn = this.querySelector('button');
+      btn.disabled = true; btn.textContent = 'Sending...';
+      setTimeout(()=>{ btn.disabled=false; btn.textContent='Send Message'; alert('Thank you! Your message has been sent.'); this.reset(); }, 1200);
+    });
+
+    // Theme toggle (light / dark quick)
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle?.addEventListener('click', ()=>{
+      const root = document.documentElement;
+      if(root.style.getPropertyValue('--bg')===''){
+        // switch to light
+        root.style.setProperty('--bg','#ffffff');
+        root.style.setProperty('--card','#f6f8fb');
+        root.style.setProperty('--muted','#475569');
+        root.style.setProperty('--white','#081226');
+      } else {
+        root.style.removeProperty('--bg');root.style.removeProperty('--card');root.style.removeProperty('--muted');root.style.removeProperty('--white');
+      }
+    });
+
+    // keyboard ESC to close modal
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal(); });
+  </script>
+</body>
+</html>

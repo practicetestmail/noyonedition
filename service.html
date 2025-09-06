@@ -1,0 +1,133 @@
+<!-- SERVICES -->
+<section id="services" class="section container">
+  <div class="section-head" style="text-align:center;margin-bottom:28px">
+    <h2>Our Services</h2>
+    <p class="lead">Delivering end-to-end digital services — from creative design to technical development and growth-driven marketing.</p>
+  </div>
+  <div class="services-grid fade-in">
+    <div class="service-3d">
+      <div class="service-inner">
+        <div class="service-icon">🎨</div>
+        <h3>Graphic Design</h3>
+        <p>Create memorable brand identities, print & digital collateral, and visual systems that scale.</p>
+      </div>
+    </div>
+    <div class="service-3d">
+      <div class="service-inner">
+        <div class="service-icon">🎬</div>
+        <h3>Video Editing & Production</h3>
+        <p>Story-led videos, motion graphics, and ads optimized for platforms and conversions.</p>
+      </div>
+    </div>
+    <div class="service-3d">
+      <div class="service-inner">
+        <div class="service-icon">💻</div>
+        <h3>Web Design & Development</h3>
+        <p>Fast, responsive websites with modern UX and CMS options for easy content control.</p>
+      </div>
+    </div>
+    <div class="service-3d">
+      <div class="service-inner">
+        <div class="service-icon">📣</div>
+        <h3>Digital Marketing</h3>
+        <p>Performance marketing, SEO, and social strategies that increase traffic and leads.</p>
+      </div>
+    </div>
+    <div class="service-3d">
+      <div class="service-inner">
+        <div class="service-icon">🤝</div>
+        <h3>Freelancing Solutions</h3>
+        <p>Support for freelancers: training, portfolio building and client matchmaking.</p>
+      </div>
+    </div>
+    <div class="service-3d">
+      <div class="service-inner">
+        <div class="service-icon">🛠️</div>
+        <h3>Technical Solutions</h3>
+        <p>Hosting, maintenance, network setup, and technical support for businesses.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* 3D morphing service cards with Glassmorphism */
+.service-3d {
+  perspective: 1000px;
+}
+.service-inner {
+  background: rgba(255, 255, 255, 0.05); /* semi-transparent glass */
+  backdrop-filter: blur(12px); /* blur behind the card */
+  -webkit-backdrop-filter: blur(12px);
+  padding: 28px 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.1); /* light glass border */
+  text-align: center;
+  transition: transform 0.4s cubic-bezier(.25,.8,.25,1), box-shadow 0.4s, border-radius 0.4s, background 0.3s;
+  transform-style: preserve-3d;
+}
+.service-inner:hover {
+  transform: rotateX(12deg) rotateY(12deg) scale(1.05);
+  box-shadow: 0 20px 50px rgba(2,6,23,0.5);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.08); /* slightly brighter on hover */
+}
+.service-icon {
+  font-size: 36px;
+  margin-bottom: 16px;
+  transition: transform 0.4s;
+}
+.service-inner:hover .service-icon {
+  transform: translateY(-8px) scale(1.2);
+}
+.service-inner h3 {
+  margin: 14px 0 10px;
+}
+.service-inner p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Services grid with 100px side padding */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding-left: 100px;
+  padding-right: 100px;
+}
+@media (max-width:1200px){
+  .services-grid {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+}
+@media (max-width:992px){
+  .services-grid {
+    grid-template-columns: 1fr;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+</style>
+
+<script>
+// Optional JS for dynamic tilt effect based on mouse
+document.querySelectorAll('.service-3d').forEach(card => {
+  const inner = card.querySelector('.service-inner');
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const cx = rect.width/2;
+    const cy = rect.height/2;
+    const dx = (x - cx)/cx;
+    const dy = (y - cy)/cy;
+    inner.style.transform = `rotateX(${dy*12}deg) rotateY(${dx*12}deg) scale(1.05)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    inner.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+  });
+});
+</script>
